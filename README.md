@@ -48,6 +48,18 @@ flask --app app run --debug
 
 The development server is for local learning only. Do not expose debug mode to an untrusted network.
 
+## Deploy to Render
+
+The included [`render.yaml`](render.yaml) defines a Render web service that installs the Python dependencies and starts the application with Gunicorn. Create a new Blueprint in Render and connect this repository; Render will supply the `PORT` environment variable used by the start command.
+
+To exercise the production server locally, choose a port and run:
+
+```bash
+PORT=8000 gunicorn --bind 0.0.0.0:$PORT app:app
+```
+
+Running `python app.py` without `PORT` continues to use Flask's debug server at <http://127.0.0.1:5000>.
+
 ## Supported input
 
 CSV files need a header row. The parser recognizes common aliases, so fields such as `source_ip`, `src_ip`, and `client_ip` all become `ip_address`. A useful canonical header is:
