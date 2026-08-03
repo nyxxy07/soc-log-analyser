@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beginner-friendly local SOC log analysis dashboard">
+  <title>SOC Log Analyser</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span>SOC Log Analyser<small>Local threat triage workspace</small></span></a>
+    <div class="system-status"><span></span> Analysis engine online</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">SECURITY OPERATIONS / LOG REVIEW</p><h1>Turn raw logs into<br><em>actionable signals.</em></h1><p>Upload a log file, spot suspicious patterns, and follow the evidence—all without sending data to an external service.</p></div>
+      <div class="upload-card">
+        <form action="/upload" method="post" enctype="multipart/form-data" id="upload-form">
+          <label class="drop-zone" for="log-file"><span class="upload-icon">↑</span><strong>Drop a log file here</strong><span>or click to browse · CSV, LOG, TXT · max 5 MB</span><input id="log-file" name="log_file" type="file" accept=".csv,.log,.txt" required></label>
+          <button class="primary" type="submit">Analyse log file</button>
+        </form>
+        <form action="/reset" method="post"><button class="text-button" type="submit">Restore demo data</button></form>
+        <p class="upload-message">{{ message }}</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="dashboard-title">
+      <div class="section-heading"><div><p class="eyebrow">CURRENT DATASET</p><h2 id="dashboard-title">Investigation dashboard</h2></div><span class="source-pill">{{ source }}</span></div>
+
+      <form class="filters" id="filters">
+        <label>Severity<select name="severity"><option value="">All severities</option></select></label>
+        <label>IP address<select name="ip"><option value="">All IP addresses</option></select></label>
+        <label>Event type<select name="event_type"><option value="">All event types</option></select></label>
+        <label>From<input name="start" type="datetime-local"></label>
+        <label>To<input name="end" type="datetime-local"></label>
+        <button type="reset" class="secondary">Clear filters</button>
+      </form>
+
+      <div class="cards" id="summary-cards" aria-live="polite"></div>
+
+      <div class="charts-grid">
+        <article class="panel wide"><div class="panel-title"><h3>Event activity</h3><span>Events by hour</span></div><div class="chart" id="timeline-chart"></div></article>
+        <article class="panel"><div class="panel-title"><h3>Severity breakdown</h3><span>Current view</span></div><div class="donut-wrap"><div class="donut" id="severity-chart"></div><div class="legend" id="severity-legend"></div></div></article>
+        <article class="panel"><div class="panel-title"><h3>Top source IPs</h3><span>By event volume</span></div><div class="bar-list" id="ip-chart"></div></article>
+        <article class="panel"><div class="panel-title"><h3>Event types</h3><span>Most frequent</span></div><div class="bar-list" id="type-chart"></div></article>
+      </div>
+
+      <article class="panel alerts-panel">
+        <div class="panel-title"><div><p class="eyebrow">DETECTION RESULTS</p><h3>Alerts requiring review</h3></div><span id="alert-count"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>Severity</th><th>Detected</th><th>Alert</th><th>Source IP</th><th>Events</th><th></th></tr></thead><tbody id="alert-table"></tbody></table></div>
+        <div class="empty hidden" id="empty-alerts">No alerts match the current filters.</div>
+      </article>
+
+      <article class="panel event-panel">
+        <div class="panel-title"><div><p class="eyebrow">NORMALIZED DATA</p><h3>Recent events</h3></div><span id="event-count"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>Time</th><th>Severity</th><th>IP address</th><th>Type</th><th>Status</th><th>Message</th></tr></thead><tbody id="event-table"></tbody></table></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="investigation-modal"><button class="modal-close" aria-label="Close">×</button><p class="eyebrow">INVESTIGATION DETAILS</p><div id="investigation-content"></div></dialog>
+  <footer>Built for learning and local analysis. Detection rules are transparent and configurable in Python.</footer>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

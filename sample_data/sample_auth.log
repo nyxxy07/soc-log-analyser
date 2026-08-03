@@ -1,0 +1,9 @@
+# Synthetic documentation-range IPs; no real credentials or systems.
+2026-07-21T10:00:00Z ip=198.51.100.80 event=failed_login severity=medium user=test message="Failed login invalid password"
+2026-07-21T10:00:30Z ip=198.51.100.80 event=failed_login severity=medium user=test message="Failed login invalid password"
+2026-07-21T10:01:00Z ip=198.51.100.80 event=failed_login severity=medium user=test message="Failed login invalid password"
+2026-07-21T10:01:30Z ip=198.51.100.80 event=failed_login severity=medium user=test message="Failed login invalid password"
+2026-07-21T10:02:00Z ip=198.51.100.80 event=failed_login severity=high user=test message="Failed login invalid password"
+203.0.113.9 - - [21/Jul/2026:10:05:00 +0000] "GET /admin HTTP/1.1" 403 210
+203.0.113.9 - - [21/Jul/2026:10:05:05 +0000] "GET /.env HTTP/1.1" 403 210
+203.0.113.9 - - [21/Jul/2026:10:05:10 +0000] "GET /backup HTTP/1.1" 403 210
